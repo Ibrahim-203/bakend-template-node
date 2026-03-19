@@ -1,0 +1,41 @@
+import { DataTypes } from 'sequelize';
+import sequelize from '../config/database.js';
+
+const Utilisateur = sequelize.define('Utilisateur', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true,
+  },
+  nom: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  email: {
+    type: DataTypes.STRING,
+    unique: true,
+    allowNull: false,
+  },
+  motDePasse: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  role: {
+    type: DataTypes.STRING,
+    defaultValue: 'user',
+  },
+  regionId: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
+  },
+  image: {
+    type: DataTypes.STRING,
+    allowNull: true, // on peut laisser null pour l'instant
+    defaultValue: null
+  },
+}, {
+  tableName: 'utilisateur',
+  timestamps: true,
+});
+
+export default Utilisateur;
